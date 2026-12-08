@@ -522,7 +522,7 @@ sequenceDiagram
             N->>W: reporting(JSON)
             W-->>B: property_state(To,P,V)
         end
-        Note over B: With valid receipt, verify expected state; achieved or not_confirmed
+        Note over B: With valid receipt, verify expected state<br/>Result is achieved or not_confirmed
     else Invalid request
         N-->>W: HTTP error
         W-->>B: Operation failure
