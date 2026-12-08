@@ -1,0 +1,71 @@
+{
+    "@context": [
+        "https://www.w3.org/2022/wot/td/v1.1",
+        {
+            "mqv": "http://www.example.org/mqtt-binding#",
+            "room": "https://example.org/wot/room#"
+        }
+    ],
+    "id": "urn:dev:ops:ifsc:light_sensor_01",
+    "title": "light_sensor_01",
+    "description": "Experimental logical observation interface of the same ESP32 LED; similar an independent physical sensor.",
+    "securityDefinitions": {
+        "mqtt_sc": {
+            "scheme": "auto",
+            "description": "MQTT CONNECT username and password; provisioned separately."
+        }
+    },
+    "security": [
+        "mqtt_sc"
+    ],
+    "properties": {
+     "illuminance": {
+      "@type": "room:Illuminance",
+      "title": "Illuminance",
+      "description": "Logical WoT observation interface exposing illuminance and LED state from the ESP32 experimental environment.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "lx",
+      "readOnly": true,
+      "observable": true,
+      "forms": [
+        {
+          "href": "mqtt://mosquitto:1883",
+          "op": [
+            "readproperty",
+            "observeproperty"
+          ],
+          "contentType": "application/json",
+          "mqv:controlPacket": "subscribe",
+          "mqv:filter": "wot/device_01/properties/illuminance",
+          "mqv:qos": "0",
+          "mqv:retain": true
+        }
+      ]
+    },
+    "ledState": {
+      "@type": "room:LightState",
+      "title": "LED state",
+      "description": "Last reported GPIO logic state. Published on MQTT connection, immediately after action execution, and periodically every 10 seconds. Retained value may be stale.",
+      "type": "string",
+      "enum": ["on","off"],
+      "readOnly": true,
+      "observable": true,
+      "forms": [
+        {
+          "href": "mqtt://mosquitto:1883",
+          "op": [
+            "readproperty",
+            "observeproperty"
+          ],
+          "contentType": "application/json",
+          "mqv:controlPacket": "subscribe",
+          "mqv:filter": "wot/device_01/properties/ledState",
+          "mqv:qos": "0",
+          "mqv:retain": true
+        }
+      ]
+    }
+  }
+}

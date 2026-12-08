@@ -1,0 +1,67 @@
+{
+    "@context": [
+        "https://www.w3.org/2022/wot/td/v1.1",
+        {
+            "mqv": "http://www.example.org/mqtt-binding#",
+            "room": "https://example.org/wot/room#"
+        }
+    ],
+    "id": "urn:dev:ops:ifsc:light_notifier_01",
+    "title": "light_notifier_01",
+    "description": "Experimental logical notification interface of the same ESP32 LED; similar an independent physical sensor.",
+    "securityDefinitions": {
+        "mqtt_sc": {
+            "scheme": "auto",
+            "description": "MQTT CONNECT username and password; provisioned separately."
+        }
+    },
+    "security": [
+        "mqtt_sc"
+    ],
+    "events": {
+    "lowIlluminance": {
+      "@type": "room:LowIlluminance",
+      "title": "Low illuminance",
+      "description": "Logical WoT notification interface exposing low and high illuminance events in the ESP32 experimental environment.",
+      "data": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 99,
+        "unit": "lx"
+      },
+      "forms": [
+        {
+          "href": "mqtt://mosquitto:1883",
+          "op": "subscribeevent",
+          "contentType": "application/json",
+          "mqv:controlPacket": "subscribe",
+          "mqv:filter": "wot/device_01/events/lowIlluminance",
+          "mqv:qos": "0",
+          "mqv:retain": false
+        }
+      ]
+    },
+    "highIlluminance": {
+      "@type": "room:HighIlluminance",
+      "title": "High illuminance",
+      "description": "Logical WoT notification interface exposing low and high illuminance events in the ESP32 experimental environment.",
+      "data": {
+        "type": "integer",
+        "minimum": 801,
+        "maximum": 1000,
+        "unit": "lx"
+      },
+      "forms": [
+        {
+          "href": "mqtt://mosquitto:1883",
+          "op": "subscribeevent",
+          "contentType": "application/json",
+          "mqv:controlPacket": "subscribe",
+          "mqv:filter": "wot/device_01/events/highIlluminance",
+          "mqv:qos": "0",
+          "mqv:retain": false
+        }
+      ]
+    }
+  }
+}

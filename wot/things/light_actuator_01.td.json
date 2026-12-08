@@ -1,0 +1,46 @@
+{
+    "@context": [
+        "https://www.w3.org/2022/wot/td/v1.1",
+        {
+            "mqv": "http://www.example.org/mqtt-binding#",
+            "room": "https://example.org/wot/room#"
+        }
+    ],
+    "id": "urn:dev:ops:ifsc:light_actuator_01",
+    "title": "light_actuator_01",
+    "description": "Experimental logical actuation interface of the same ESP32 LED; similar an independent physical sensor.",
+    "securityDefinitions": {
+        "mqtt_sc": {
+            "scheme": "auto",
+            "description": "MQTT CONNECT username and password; provisioned separately."
+        }
+    },
+    "security": [
+        "mqtt_sc"
+    ],
+    "actions": {
+      "setLed": {
+      "@type": "room:SetLightState",
+      "title": "Set LED",
+      "description": "Logical WoT actuation interface exposing the capability to control the LED state in the ESP32 experimental environment.",
+      "safe": false,
+      "idempotent": true,
+      "synchronous": false,
+      "input": {
+        "type": "string",
+        "enum": ["on","off"]
+      },
+      "forms": [
+        {
+          "href": "mqtt://mosquitto:1883",
+          "op": "invokeaction",
+          "contentType": "application/json",
+          "mqv:controlPacket": "publish",
+          "mqv:topic": "wot/device_01/actions/setLed",
+          "mqv:qos": "1",
+          "mqv:retain": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+mas main {
+
+    agent bob {
+        focus: room_01::wot_ws.wot_gateway
+    }
+
+    workspace wot_ws {
+        artifact wot_gateway: net.WoTArt("http://nodered:1880/act", "http://nodered:1880/things")
+    }
+
+    platform: jacamo.rest.JCMRest("--rest-port 8080")
+              jacamo.platform.EnvironmentWebInspector("false")
+}
